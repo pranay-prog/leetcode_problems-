@@ -1,13 +1,12 @@
+
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
-        List<List<Integer>> result = new ArrayList<>();
         Arrays.sort(nums);
 
-        for (int i = 0; i < nums.length - 2; i++) {
+        Set<List<Integer>> set = new HashSet<>();
 
-            // skip duplicate i values
-            if (i > 0 && nums[i] == nums[i - 1]) continue;
+        for (int i = 0; i < nums.length - 2; i++) {
 
             int left = i + 1;
             int right = nums.length - 1;
@@ -17,29 +16,21 @@ class Solution {
                 int sum = nums[i] + nums[left] + nums[right];
 
                 if (sum == 0) {
-                    result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+
+                    set.add(Arrays.asList(nums[i], nums[left], nums[right]));
 
                     left++;
                     right--;
-
-                    // skip duplicates for left
-                    while (left < right && nums[left] == nums[left - 1]) {
-                        left++;
-                    }
-
-                    // skip duplicates for right
-                    while (left < right && nums[right] == nums[right + 1]) {
-                        right--;
-                    }
-
-                } else if (sum < 0) {
-                    left++;   // need a bigger number
-                } else {
-                    right--;  // need a smaller number
+                }
+                else if (sum < 0) {
+                    left++;
+                }
+                else {
+                    right--;
                 }
             }
         }
 
-        return result;
+        return new ArrayList<>(set);
     }
 }
